@@ -1,0 +1,35 @@
+name: Publish Hold Fast source tree
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - ".github/workflows/publish-source-tree.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract the published source archive
+        run: |
+          set -euo pipefail
+          test -f holdfast-fixed.zip
+          unzip -q -o holdfast-fixed.zip -d .
+          test -f LockIn/app/src/main/AndroidManifest.xml
+          test -f LockIn/app/src/main/java/com/lockin/app/GuardService.kt
+      - name: Commit the unpacked source tree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LockIn
+          if git diff --cached --quiet; then
+            echo "Source tree is already published."
+          else
+            git commit -m "Publish unpacked Hold Fast Android source"
+            git push
+          fi
