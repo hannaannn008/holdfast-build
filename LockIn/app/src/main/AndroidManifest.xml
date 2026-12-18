@@ -33,6 +33,11 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".JarvisBridgeActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/LockInTheme" />
+        <activity
             android:name=".BlockActivity"
             android:exported="false"
             android:excludeFromRecents="true"
