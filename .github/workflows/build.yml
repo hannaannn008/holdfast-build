@@ -19,8 +19,11 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: Unzip the project
-        run: unzip -q holdfast-fixed.zip -d src
+      - name: Unzip the newest project zip
+        run: |
+          ZIP=$(ls sentinels-*.zip | sort -V | tail -1)
+          echo "Building from $ZIP"
+          unzip -q "$ZIP" -d src
 
       - name: Use the fixed signing key
         run: |
