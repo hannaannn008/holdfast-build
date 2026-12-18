@@ -19,6 +19,7 @@
             <category android:name="android.intent.category.HOME" />
         </intent>
     </queries>
+    <uses-permission android:name="com.nexora.jarvis.permission.RECEIVE_NEXORA_STATUS" />
     <application
         android:name=".HoldfastApp"
         android:allowBackup="false"
