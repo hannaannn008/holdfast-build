@@ -33,6 +33,9 @@ object FocusEngine {
             try { Tracking.tick(c) } catch (_: Exception) { }
             try { DeviceOwner.sync(c) } catch (_: Exception) { }
         }
+        // A bounded, signature-protected status pulse keeps JARVIS aligned with
+        // Hold Fast focus/break transitions without granting it enforcement control.
+        JarvisStatusPublisher.publish(c)
         return on
     }
 
@@ -132,6 +135,7 @@ object FocusEngine {
     }
 
     private fun afterChange(c: Context) {
+        JarvisStatusPublisher.publish(c, force = true)
         LockInTileService.requestUpdate(c)
         GuardService.start(c)
         try { DeviceOwner.sync(c, force = true) } catch (_: Exception) { }
