@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_desc">Used only during your study hours: sends blocked apps to the home screen and stops Holdfast from being force-stopped or uninstalled. It does not record, store or send anything.</string>
+</resources>

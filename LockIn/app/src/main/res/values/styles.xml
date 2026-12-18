@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LockInTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/lockin_bg</item>
+        <item name="android:statusBarColor">@color/lockin_bg</item>
+        <item name="android:navigationBarColor">@color/lockin_bg</item>
+        <item name="android:colorAccent">@color/lockin_accent</item>
+        <item name="android:textColorPrimary">@color/lockin_text_primary</item>
+        <item name="android:textColorSecondary">@color/lockin_text_secondary</item>
+    </style>
+    <color name="lockin_bg">#0E0E0E</color>
+    <color name="lockin_accent">#E6E1D8</color>
+    <color name="lockin_text_primary">#EDEAE4</color>
+    <color name="lockin_text_secondary">#9E9A92</color>
+</resources>
