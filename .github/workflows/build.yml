@@ -20,7 +20,7 @@ jobs:
           gradle-version: 8.7
 
       - name: Unzip the project
-        run: unzip -q holdfast*.zip -d src
+        run: unzip -q holdfast-fixed.zip -d src
 
       - name: Use the fixed signing key
         run: |
