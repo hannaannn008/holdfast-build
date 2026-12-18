@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,11 +22,11 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: Unzip the newest project zip
+      - name: Verify unpacked source tree
         run: |
-          ZIP=$(ls sentinels-*.zip | sort -V | tail -1)
-          echo "Building from $ZIP"
-          unzip -q "$ZIP" -d src
+          test -f LockIn/settings.gradle.kts
+          test -f LockIn/app/src/main/AndroidManifest.xml
+          test -f LockIn/app/src/main/java/com/lockin/app/JarvisBridgeActivity.kt
 
       - name: Use the fixed signing key
         run: |
@@ -31,10 +34,11 @@ jobs:
           cp debug.keystore ~/.android/debug.keystore
 
       - name: Build
-        working-directory: src/LockIn
+        working-directory: LockIn
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
           name: Holdfast-APK
-          path: src/LockIn/app/build/outputs/apk/debug/*.apk
+          path: LockIn/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
