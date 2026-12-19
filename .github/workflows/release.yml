@@ -20,6 +20,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools;platforms;android-34;build-tools;34.0.0'
+          accept-android-sdk-licenses: true
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
@@ -38,7 +42,12 @@ jobs:
         working-directory: LockIn
         run: gradle assembleRelease --no-daemon --stacktrace
       - name: Verify APK signature
-        run: apksigner verify --verbose --print-certs LockIn/app/build/outputs/apk/release/app-release.apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs LockIn/app/build/outputs/apk/release/app-release.apk
       - uses: actions/upload-artifact@v4
         with:
           name: holdfast-release-apk
