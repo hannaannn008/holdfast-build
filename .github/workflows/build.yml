@@ -28,7 +28,7 @@ jobs:
           test -f LockIn/app/src/main/AndroidManifest.xml
           test -f LockIn/app/src/main/java/com/lockin/app/JarvisBridgeActivity.kt
 
-      - name: Use the fixed signing key
+      - name: Configure deterministic debug signing key (debug builds only)
         run: |
           mkdir -p ~/.android
           cp debug.keystore ~/.android/debug.keystore
